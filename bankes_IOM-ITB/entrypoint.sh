@@ -16,10 +16,7 @@ else
 fi
 
 echo "⏳ Waiting for Postgres at tcp:${DB_HOST}:${DB_PORT}…"
-npx wait-on "tcp:${DB_HOST}:${DB_PORT}" --timeout 60000
-
-echo "🧬 Generating Prisma client…"
-npx prisma generate
+wait-on "tcp:${DB_HOST}:${DB_PORT}" --timeout 60000
 
 echo "🔑 Ensuring admin user..."
 node scripts/create-admin.js

@@ -38,12 +38,16 @@ RUN npm run build
 FROM node:22-alpine
 WORKDIR /app
 
+ENV HOME=/tmp
+
 # Install serve
 RUN npm i -g serve
 RUN apk add --no-cache curl
 
 # Copy built files from build stage
-COPY --from=build /app/dist ./dist
+COPY --from=build --chown=node:node /app/dist ./dist
+
+USER node
 
 # Expose port
 EXPOSE 3000

@@ -108,7 +108,15 @@ services:
       dockerfile: Dockerfile.prod
     container_name: iom-bankes-app-prod
     ports:
-      - "${BANKES_PORT:-13031}:3031"
+      - "127.0.0.1:${BANKES_PORT:-13031}:3031"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
     environment:
       NODE_ENV: production
       NEXT_TELEMETRY_DISABLED: "1"
@@ -162,7 +170,11 @@ services:
       dockerfile: Dockerfile
     container_name: iom-ota-backend-prod
     ports:
-      - "${OTA_BACKEND_PORT:-13000}:3000"
+      - "127.0.0.1:${OTA_BACKEND_PORT:-13000}:3000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@iom-ota-db:5432/${POSTGRES_DB}
@@ -249,7 +261,14 @@ services:
         VITE_IOM_APP_URL: ${IOM_APP_URL:-https://www.iom-itb.id}
     container_name: iom-ota-frontend-prod
     ports:
-      - "${OTA_FRONTEND_PORT:-15173}:3000"
+      - "127.0.0.1:${OTA_FRONTEND_PORT:-15173}:3000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
     depends_on:
       - ota-backend
     networks:

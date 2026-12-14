@@ -25,7 +25,7 @@
     "drizzle-orm": "^0.45.2",
     "env-cmd": "^10.1.0",
     "form-data": "^4.0.2",
-    "hono": "^4.7.4",
+    "hono": "^4.13.26",
     "midtrans-client": "^1.4.3",
     "minio": "^8.0.5",
     "nodemailer": "^6.10.1",
@@ -37,7 +37,7 @@
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",
     "@types/bcrypt": "^5.0.2",
-    "@types/node": "^20.11.17",
+    "@types/node": "^20.19.0",
     "@types/nodemailer": "^6.4.17",
     "@types/pg": "^8.20.0",
     "@types/web-push": "^3.6.4",

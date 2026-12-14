@@ -42,6 +42,7 @@ export function createAuthRouter() {
     jwt({
       secret: env.JWT_SECRET,
       cookie: "ota-ku.access-cookie",
+      alg: "HS256",
     }),
   );
 
